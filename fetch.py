@@ -162,7 +162,7 @@ def run():
         if not rows:
             continue
         R.append({"id": "m" + m, "tab": label, "title": "%s の病気で入院した患者が多い病院（%s）" % (label, year),
-                  "desc": "MDC%s（%s）の年間退院患者数。都道府県の列でも並べ替えられます。" % (m, label), "rows": rows,
+                  "desc": "MDC%s（%s）の年間退院患者数が多い上位300病院。ほかの病院は上の検索で探せます。" % (m, label), "rows": rows[:300],
                   "trend": oc.trend(rows, "pref", 50, "病院", "病院"), "method": meth,
                   "columns": [{"key": "name", "label": "病院"}, {"key": "pref", "label": "都道府県"},
                               {"key": "n", "label": "年間退院患者数", "type": "num", "bar": True},
